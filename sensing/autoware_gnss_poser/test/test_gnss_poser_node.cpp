@@ -897,9 +897,9 @@ INSTANTIATE_TEST_SUITE_P(
 // orientation_source replaces use_gnss_ins_orientation, and either one is enough: the old one is
 // ignored when orientation_source is set. The source in use shows in the poses of one scenario: a
 // fix, then the INS orientation (yaw pi/4), then a fix north of the first. ins publishes only the
-// second pose, with the INS yaw; none the identity twice; motion, and the old parameter false, the
-// identity, then the heading of the step (north, turned by the MGRS grid convergence). The old
-// parameter true keeps what it did, which no orientation_source selects: the identity, then the
+// second pose, with the INS yaw; none the identity twice; motion, and the old parameter false, only
+// the second pose, with the heading of the step (north, turned by the MGRS grid convergence). The
+// old parameter true keeps what it did, which no orientation_source selects: the identity, then the
 // INS yaw.
 TEST_P(GnssPoserOrientationSourceParameters, Construct_OrientationSourceParameters_SelectsTheSource)
 {
@@ -951,14 +951,12 @@ INSTANTIATE_TEST_SUITE_P(
   EveryWayToSetIt, GnssPoserOrientationSourceParameters,
   ::testing::Values(
     OrientationSourceParameters{"Ins", "ins", std::nullopt, {PoseYaw::Ins}},
-    OrientationSourceParameters{
-      "Motion", "motion", std::nullopt, {PoseYaw::Identity, PoseYaw::Motion}},
+    OrientationSourceParameters{"Motion", "motion", std::nullopt, {PoseYaw::Motion}},
     OrientationSourceParameters{
       "None", "none", std::nullopt, {PoseYaw::Identity, PoseYaw::Identity}},
     OrientationSourceParameters{
       "LegacyTrue", std::nullopt, true, {PoseYaw::Identity, PoseYaw::Ins}},
-    OrientationSourceParameters{
-      "LegacyFalse", std::nullopt, false, {PoseYaw::Identity, PoseYaw::Motion}},
+    OrientationSourceParameters{"LegacyFalse", std::nullopt, false, {PoseYaw::Motion}},
     OrientationSourceParameters{
       "BothSet_OrientationSourceWins", "none", true, {PoseYaw::Identity, PoseYaw::Identity}}),
   [](const ::testing::TestParamInfo<OrientationSourceParameters> & info) {
