@@ -140,7 +140,9 @@ public:
     LocalProjector,   ///< the map uses a local projector, so a GNSS fix cannot be converted
     NotFixed,         ///< the receiver reports no fix; its status is known but no pose is computed
     Buffering,        ///< the position buffer is not full yet (average and median methods)
-    NoOrientation,    ///< orientation_source is ins and no INS orientation has arrived yet
+    /// the orientation source has nothing yet: no INS orientation (ins) or no previous position
+    /// (motion)
+    NoOrientation,
     /// TransformLookup gave a TransformLookupError, of either kind.
     TransformLookupFailed,
     Published,  ///< a pose was computed, see Result::gnss_pose
