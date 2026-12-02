@@ -8010,14 +8010,9 @@
 <td>unknown: the identity, that is heading east in the map frame</td>
 <td>1.0, 1.0, 1.0 [rad^2]</td>
 </tr>
-<tr>
-<td><code>ins_or_none</code> (deprecated)</td>
-<td>as <code>ins</code> once <code>autoware_orientation</code> has arrived, as <code>none</code> until then</td>
-<td>as <code>ins</code>, or as <code>none</code> before the first one</td>
-</tr>
 </tbody>
 </table>
-<p><code>orientation_source</code> replaces <code>use_gnss_ins_orientation</code>, which is deprecated. A configuration that sets only <code>use_gnss_ins_orientation</code> still works and gets a warning at startup: <code>true</code> is read as <code>ins_or_none</code> (what it did) and <code>false</code> as <code>motion</code>. When both are set, <code>use_gnss_ins_orientation</code> is ignored. <code>ins_or_none</code> is deprecated as well, because a pose with the stand-in orientation cannot be told apart from one with a measured orientation: use <code>ins</code> when <code>autoware_orientation</code> is published and <code>none</code> otherwise.</p>
+<p><code>orientation_source</code> replaces <code>use_gnss_ins_orientation</code>, which is deprecated. A configuration that sets only <code>use_gnss_ins_orientation</code> still works and gets a warning at startup. <code>false</code> is read as <code>motion</code>. <code>true</code> keeps what it did: as <code>ins</code> once <code>autoware_orientation</code> has arrived, as <code>none</code> until then. No value of <code>orientation_source</code> selects that, because a pose with the stand-in orientation cannot be told apart from one with a measured orientation: use <code>ins</code> when <code>autoware_orientation</code> is published and <code>none</code> otherwise. When both are set, <code>use_gnss_ins_orientation</code> is ignored.</p>
 <p>The node logs the source in use at startup, and warns once when <code>autoware_orientation</code> arrives while the source is <code>none</code>, since it is then ignored.</p>
 <h2 id="inputs-outputs">Inputs / Outputs<a class="headerlink" href="#inputs-outputs" title="Permanent link">#</a></h2>
 <h3 id="input">Input<a class="headerlink" href="#input" title="Permanent link">#</a></h3>
@@ -8108,13 +8103,13 @@
 <td><code>orientation_source</code></td>
 <td><code>string</code></td>
 <td><code>none</code></td>
-<td><code>ins</code>, <code>motion</code>, <code>none</code> or <code>ins_or_none</code> (deprecated); see <a href="#orientation">Orientation</a>. Any other value is rejected at startup.</td>
+<td><code>ins</code>, <code>motion</code> or <code>none</code>; see <a href="#orientation">Orientation</a>. Any other value is rejected at startup.</td>
 </tr>
 <tr>
 <td><code>use_gnss_ins_orientation</code></td>
 <td><code>boolean</code></td>
 <td>not set</td>
-<td>Deprecated: set <code>orientation_source</code> instead. Read only when <code>orientation_source</code> is not set: <code>true</code> as <code>ins_or_none</code>, <code>false</code> as <code>motion</code>.</td>
+<td>Deprecated: set <code>orientation_source</code> instead. Read only when <code>orientation_source</code> is not set: <code>false</code> as <code>motion</code>; <code>true</code> as before, see <a href="#orientation">Orientation</a>.</td>
 </tr>
 <tr>
 <td><code>gnss_pose_pub_method</code></td>
